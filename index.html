@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061B3B">
+<meta name="description" content="Si Robo Bolu: media pembelajaran web untuk berpikir komputasional dan pemrograman dasar, kelas VII Informatika.">
+<title>Si Robo Bolu</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<button class="logo" id="logo" aria-label="Si Robo Bolu, kembali ke Beranda">Si <b>Robo Bolu</b></button>
+<nav class="nav" id="nav" aria-label="Menu halaman"></nav>
+<div class="tools">
+<button class="musik" id="musik" type="button" aria-pressed="false" aria-label="Musik latar: mati. Tekan untuk menyalakan">
+<svg class="sv-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+<svg class="sv-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+<span class="lbl"><span class="mfull">Musik </span><span class="mst">Off</span></span>
+</button>
+<button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><img data-i="i_menu_hamburger" alt=""></button>
+</div>
+</header>
+
+<section id="beranda" class="pg on">
+<div class="hero">
+<div>
+<h1>Selamat Datang di <span class="hl">Si Robo Bolu</span></h1>
+<p class="sub">Belajar berpikir komputasional dengan cara yang seru dan menyenangkan!</p>
+<button class="btn" data-go="materi">Mulai Belajar <span aria-hidden="true">→</span></button>
+</div>
+<div class="stage">
+<img class="sp a" data-i="i_kilau_empat_sudut" alt=""><img class="sp b" data-i="i_kilau_empat_sudut" alt=""><img class="sp c" data-i="i_confetti" alt="">
+<img class="mas" data-i="wave" alt="Si Robo Bolu, robot berbentuk kue bolu, melambaikan tangan">
+</div>
+</div>
+<div class="cards">
+<button class="card-m" data-go="materi"><img data-i="i_materi_buku" alt=""><div><strong>Materi</strong><span>Pelajari konsep dasar</span></div></button>
+<button class="card-m" data-go="kamus"><img data-i="i_kamus_pencarian" alt=""><div><strong>Kamus</strong><span>Cari istilah informatika</span></div></button>
+<button class="card-m" data-go="misi"><img data-i="i_misi_robot" alt=""><div><strong>Misi Bolu</strong><span>Tantang dirimu!</span></div></button>
+</div>
+</section>
+
+<section id="materi" class="pg">
+<div class="pagehead"><h2>Materi Pembelajaran</h2><p>Pelajari konsep berpikir komputasional dan dasar pemrograman melalui materi yang interaktif.</p></div>
+<div class="mat">
+<div class="side" id="mside" role="tablist" aria-label="Daftar materi"></div>
+<div class="paper" id="mpanel" role="tabpanel" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="kamus" class="pg">
+<div class="pagehead"><h2>Kamus Istilah Informatika</h2><p>Cari dan pelajari istilah informatika dalam bahasa Inggris dan Indonesia.</p></div>
+<label class="sbox"><img data-i="i_pencarian" alt=""><input id="q" type="search" placeholder="Cari istilah, contoh: loop" autocomplete="off" aria-label="Cari istilah"></label>
+<div class="chips" id="chips"><span>Istilah Populer</span></div>
+<div class="klist" id="kl"></div>
+</section>
+
+<section id="misi" class="pg">
+<div class="pagehead"><h2>Misi Bolu</h2><p>Susun perintah agar Bolu sampai ke bintang. Pilih jumlah ulangan lebih dulu, lalu tekan perintahnya. Level terbuka satu per satu setelah kamu menjawab soalnya dengan benar.</p></div>
+<div class="lvrow" id="lv" role="group" aria-label="Pilih level"></div>
+<div class="game">
+<div class="bpanel"><div class="board" id="board" role="img" aria-label="Papan permainan 5 kali 5"></div></div>
+<div class="ctrl">
+<p class="hint" id="hint"></p>
+<p class="pts" id="pts"></p>
+<div class="row">
+<label for="rep">Ulangi</label>
+<select id="rep"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+<button class="cmd" data-cmd="M"><img data-i="i_arah_atas" alt="">Maju</button>
+<button class="cmd" data-cmd="L"><img data-i="i_arah_kiri" alt="">Belok kiri</button>
+<button class="cmd" data-cmd="R"><img data-i="i_arah_kanan" alt="">Belok kanan</button>
+</div>
+<div class="prog" id="prog" aria-label="Program kamu"></div>
+<p class="cnt" id="count"></p>
+<div class="row">
+<button class="btn" id="go"><span aria-hidden="true">►</span>Jalankan</button>
+<button class="btn alt" id="reset">Ulang dari awal</button>
+<button class="btn alt" id="clear">Hapus semua</button>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<section id="skor" class="pg">
+<div class="pagehead"><h2>Hasil Permainan</h2><p>Rekap soal yang muncul setiap kali Si Robo Bolu sampai ke bintang. Tiap soal yang benar pada percobaan pertama bernilai 10 poin.</p></div>
+<div class="sc">
+<div class="scl"><img data-i="trophy" alt="Si Robo Bolu membawa bintang"></div>
+<div class="scr" id="rk"></div>
+</div>
+</section>
+</div>
+
+<div class="ov" id="modal" hidden>
+<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt" tabindex="-1" id="dlg"></div>
+</div>
+
+<script src="js/musik.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
