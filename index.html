@@ -12,14 +12,25 @@
 <div class="wrap">
 <header class="top">
 <button class="logo" id="logo" aria-label="Si Robo Bolu, kembali ke Beranda">Si <b>Robo Bolu</b></button>
+<div class="menu" id="menu">
 <nav class="nav" id="nav" aria-label="Menu halaman"></nav>
-<div class="tools">
-<button class="musik" id="musik" type="button" aria-pressed="false" aria-label="Musik latar: mati. Tekan untuk menyalakan">
+<div class="mx" aria-label="Bantuan dan musik">
+<button class="bantuan" type="button" aria-haspopup="dialog" aria-label="Bantuan penggunaan"><img data-i="i_bantuan" alt=""><span class="lbl">Bantuan</span></button>
+<button class="musik" type="button" aria-pressed="false" aria-label="Musik latar: mati. Tekan untuk menyalakan">
 <svg class="sv-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
 <svg class="sv-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
 <span class="lbl"><span class="mfull">Musik </span><span class="mst">Off</span></span>
 </button>
-<button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><img data-i="i_menu_hamburger" alt=""></button>
+</div>
+</div>
+<div class="tools">
+<button class="bantuan" type="button" aria-haspopup="dialog" aria-label="Bantuan penggunaan"><img data-i="i_bantuan" alt=""><span class="lbl">Bantuan</span></button>
+<button class="musik" type="button" aria-pressed="false" aria-label="Musik latar: mati. Tekan untuk menyalakan">
+<svg class="sv-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+<svg class="sv-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+<span class="lbl"><span class="mfull">Musik </span><span class="mst">Off</span></span>
+</button>
+<button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><img data-i="i_menu_hamburger" alt=""></button>
 </div>
 </header>
 
@@ -29,6 +40,7 @@
 <h1>Selamat Datang di <span class="hl">Si Robo Bolu</span></h1>
 <p class="sub">Belajar berpikir komputasional dengan cara yang seru dan menyenangkan!</p>
 <button class="btn" data-go="materi">Mulai Belajar <span aria-hidden="true">→</span></button>
+<p class="pemain" id="pemain" hidden>Pemain: <b></b> <button class="link" id="ganti" type="button">Ganti nama</button></p>
 </div>
 <div class="stage">
 <img class="sp a" data-i="i_kilau_empat_sudut" alt=""><img class="sp b" data-i="i_kilau_empat_sudut" alt=""><img class="sp c" data-i="i_confetti" alt="">
@@ -90,6 +102,7 @@
 <div class="scl"><img data-i="trophy" alt="Si Robo Bolu membawa bintang"></div>
 <div class="scr" id="rk"></div>
 </div>
+<div class="rw" id="rw"></div>
 </section>
 </div>
 
@@ -97,7 +110,41 @@
 <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt" tabindex="-1" id="dlg"></div>
 </div>
 
+<div class="ov" id="nmodal" hidden>
+<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="nt" id="ndlg">
+<img class="nmas" data-i="head" alt="">
+<h2 id="nt">Halo! Siapa namamu?</h2>
+<p class="lv">Tulis namamu supaya skor dan riwayat bermainmu tercatat.</p>
+<form id="nform" autocomplete="off" novalidate>
+<label class="flab" for="nama">Nama pemain</label>
+<input id="nama" class="finput" type="text" maxlength="30" placeholder="Contoh: Adinda" autocomplete="off">
+<p class="msg bad" id="nerr" aria-live="polite"></p>
+<div class="act2"><button type="button" class="btn alt" id="nbatal" hidden>Batal</button><button type="submit" class="btn">Mulai Bermain</button></div>
+</form>
+</div>
+</div>
+
+<div class="ov" id="hmodal" hidden>
+<div class="dlg hdlg" role="dialog" aria-modal="true" aria-labelledby="ht" id="hdlg" tabindex="-1">
+<div class="hhead"><img data-i="i_bantuan" alt=""><h2 id="ht">Bantuan Penggunaan</h2></div>
+<ol class="hlist">
+<li><b>Masukkan nama.</b> Saat website dibuka, tulis namamu lalu tekan Mulai Bermain. Nama dipakai pada skor dan riwayat. Untuk berganti pemain, tekan Ganti nama di Beranda.</li>
+<li><b>Beranda.</b> Pilih Materi, Kamus, atau Misi Bolu. Tombol Mulai Belajar membawamu ke Materi.</li>
+<li><b>Materi.</b> Pilih topik di daftar, lalu baca penjelasan dan contohnya. Di ponsel, daftar topik dapat digeser ke samping.</li>
+<li><b>Kamus.</b> Ketik istilah di kolom pencarian atau tekan salah satu Istilah Populer untuk melihat artinya.</li>
+<li><b>Misi Bolu.</b> Antar Bolu ke bintang. Pilih angka pada kotak Ulangi, lalu tekan Maju, Belok kiri, atau Belok kanan. Perintahmu muncul sebagai blok; tekan sebuah blok untuk menghapusnya. Tekan Jalankan untuk melihat Bolu bergerak. Ulang dari awal mengembalikan Bolu ke posisi semula, Hapus semua mengosongkan blok.</li>
+<li><b>Soal di tiap level.</b> Saat Bolu sampai di bintang, muncul soal di tengah layar. Jawab dengan benar untuk membuka level berikutnya. Level yang masih bergembok tidak bisa ditekan karena harus dikerjakan berurutan.</li>
+<li><b>Skor.</b> Setiap soal yang benar pada percobaan pertama bernilai 10 poin (maksimal 100). Kamu tuntas jika skor minimal 70. Tombol Main Lagi mengulang dari Level 1.</li>
+<li><b>Riwayat.</b> Hasil permainan tersimpan di perangkat ini. Di halaman Skor, tekan Unduh CSV untuk menyimpannya sebagai berkas .csv, atau Salin CSV untuk menempelkannya di Excel atau Google Sheets.</li>
+<li><b>Musik.</b> Tombol Musik menyalakan atau mematikan musik dan efek suara. Di laptop tombolnya ada di pojok kanan atas; di ponsel ada di menu tiga garis. Musik mati secara bawaan.</li>
+<li><b>Menu di ponsel.</b> Tekan tombol tiga garis di pojok kanan atas untuk membuka menu halaman, Bantuan, dan Musik.</li>
+</ol>
+<div class="act2"><button type="button" class="btn" id="hclose">Mengerti</button></div>
+</div>
+</div>
+
 <script src="js/musik.js"></script>
+<script src="js/pemain.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

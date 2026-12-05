@@ -4,7 +4,7 @@
    "semangat" untuk Misi Bolu. Musik mati secara bawaan dan baru berbunyi setelah tombol ditekan. */
 var Musik=(function(){
   var ctx=null,master=null,noiseBuf=null,timer=null;
-  var on=false,mood="tenang",pending=null,step=0,nextT=0,btn=null,wantStart=false;
+  var on=false,mood="tenang",pending=null,step=0,nextT=0,btns=[],wantStart=false;
   var KEY="robobolu.musik";
   var CHORD=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]];   /* C, Am, F, G */
   var ROOT=[36,33,29,31];
@@ -44,11 +44,12 @@ var Musik=(function(){
     }
   }
   function ui(){
-    if(!btn)return;
-    btn.setAttribute("aria-pressed",on?"true":"false");
-    btn.classList.toggle("on",on);
-    btn.setAttribute("aria-label","Musik latar: "+(on?"nyala. Tekan untuk mematikan":"mati. Tekan untuk menyalakan"));
-    var s=btn.querySelector(".mst");if(s)s.textContent=on?"On":"Off";
+    btns.forEach(function(btn){
+      btn.setAttribute("aria-pressed",on?"true":"false");
+      btn.classList.toggle("on",on);
+      btn.setAttribute("aria-label","Musik latar: "+(on?"nyala. Tekan untuk mematikan":"mati. Tekan untuk menyalakan"));
+      var s=btn.querySelector(".mst");if(s)s.textContent=on?"On":"Off";
+    });
   }
   function save(){try{localStorage.setItem(KEY,on?"1":"0")}catch(e){}}
   function start(){
@@ -87,13 +88,13 @@ var Musik=(function(){
     seq.forEach(function(m,i){tone(hz(m),t+i*(name==="menang"?0.1:0.08),0.22,"triangle",.14)});
   }
   function init(button){
-    btn=button;
-    btn.addEventListener("click",toggle);
+    btns=Array.prototype.slice.call(button.length!==undefined?button:[button]);
+    btns.forEach(function(b){b.addEventListener("click",toggle)});
     var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
     if(saved==="1"){
       /* Peramban melarang suara sebelum ada sentuhan, jadi musik dinyalakan pada sentuhan pertama. */
-      wantStart=true;btn.classList.add("on");btn.setAttribute("aria-pressed","true");
-      var s=btn.querySelector(".mst");if(s)s.textContent="On";
+      wantStart=true;
+      btns.forEach(function(btn){btn.classList.add("on");btn.setAttribute("aria-pressed","true");var s=btn.querySelector(".mst");if(s)s.textContent="On"});
       var go=function(){document.removeEventListener("pointerdown",go,true);if(wantStart&&!on){start();ui()}};
       document.addEventListener("pointerdown",go,true);
     }else ui();

@@ -1,4 +1,5 @@
 var IMG={
+ "i_bantuan":"assets/img/i_bantuan.png",
  "wave":"assets/img/wave.png",
  "book":"assets/img/book.png",
  "trophy":"assets/img/trophy.png",
@@ -37,13 +38,13 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 var LABEL={beranda:"Beranda",materi:"Materi",kamus:"Kamus",misi:"Misi Bolu",skor:"Skor"};
 var NICON={beranda:"i_beranda",materi:"i_materi_buku",kamus:"i_kamus_pencarian",misi:"i_misi_robot",skor:"i_skor_trofi"};
 var NAVMAP={materi:["beranda","kamus","misi"],kamus:["beranda","materi","misi"],misi:["beranda","materi","kamus","skor"],skor:["beranda","materi","kamus","misi"]};
-var nav=document.getElementById("nav"),burger=document.getElementById("burger"),gen=0;
-function setMenu(open){nav.classList.toggle("open",open);burger.setAttribute("aria-expanded",open?"true":"false")}
+var nav=document.getElementById("nav"),menuEl=document.getElementById("menu"),burger=document.getElementById("burger"),gen=0;
+function setMenu(open){menuEl.classList.toggle("open",open);burger.setAttribute("aria-expanded",open?"true":"false")}
 burger.onclick=function(){setMenu(!nav.classList.contains("open"))};
 function show(id){
  gen++;running=false;closeModal(true);setMenu(false);Musik.mood(id==="misi"?"semangat":"tenang");
  Object.keys(LABEL).forEach(function(k){document.getElementById(k).classList.toggle("on",k===id)});
- var list=NAVMAP[id]||[];nav.innerHTML="";burger.classList.toggle("nonav",!list.length);
+ var list=NAVMAP[id]||[];nav.innerHTML="";
  list.forEach(function(k){var b=el("button");b.innerHTML=I(NICON[k],"")+"";b.appendChild(document.createTextNode(LABEL[k]));b.onclick=function(){show(k)};nav.appendChild(b)});
  window.scrollTo(0,0);
  if(id==="skor")renderSkor();
@@ -204,7 +205,7 @@ function askLevel(){
   b.onclick=function(){
    if(k===q[2]){
     b.classList.add("right");Musik.sfx("benar");dlg.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
-    if(!(idx in got))got[idx]=first?1:0;updPts();tabs();
+    if(!(idx in got))got[idx]=first?1:0;updPts();tabs();Pemain.record();
     fb.textContent=first?"Benar! +10 poin":"Benar! Kamu sudah menemukan jawabannya.";fb.className="msg ok";
     var n=el("button","btn");
     if(idx<LV.length-1){n.textContent="Lanjut ke Level "+(idx+2);n.onclick=function(){closeModal(true);pickLevel(idx+1);window.scrollTo(0,0)}}
@@ -230,7 +231,7 @@ modal.addEventListener("keydown",function(e){
 /* ===== Skor ===== */
 function renderSkor(){
  var r=document.getElementById("rk"),done=Object.keys(got).length,sc=total();r.innerHTML="";
- r.appendChild(el("p","lab","Skor Akhir"));
+ r.appendChild(el("p","lab","Skor Akhir"+(Pemain.name()?" · "+Pemain.name():"")));
  var big=el("div","big");big.appendChild(el("b",null,String(sc)));big.appendChild(el("span",null,"/ "+LV.length*10));r.appendChild(big);
  var s=el("div","st");
  if(done<LV.length){s.classList.add("wait");s.textContent="Belum selesai"}
@@ -251,9 +252,12 @@ function renderSkor(){
  var tt=el("tr","tot");tt.appendChild(el("td",null,"Total"));tt.appendChild(el("td",null,""));tt.appendChild(el("td",null,String(sc)));tb.appendChild(tt);
  t.appendChild(tb);r.appendChild(t);
  var bx=el("div","sbtn");
- var a=el("button","btn");a.textContent="↻ Main Lagi";a.onclick=function(){got={};cur=0;prog=[];show("misi")};
+ var a=el("button","btn");a.textContent="↻ Main Lagi";a.onclick=function(){got={};cur=0;prog=[];Pemain.newRun();show("misi")};
  var b=el("button","btn alt","Kembali ke Beranda");b.onclick=function(){show("beranda")};
  bx.appendChild(a);bx.appendChild(b);r.appendChild(bx);
+ Pemain.renderRiwayat();
 }
-Musik.init(document.getElementById("musik"));
+Musik.init(document.querySelectorAll(".musik"));
+document.addEventListener("click",function(e){if(menuEl.classList.contains("open")&&!menuEl.contains(e.target)&&!burger.contains(e.target))setMenu(false)});
 init();tabs();show("beranda");
+Pemain.init();

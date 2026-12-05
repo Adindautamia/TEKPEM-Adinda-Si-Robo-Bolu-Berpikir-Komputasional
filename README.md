@@ -3,7 +3,14 @@
 Media pembelajaran berbasis web untuk **berpikir komputasional dan pemrograman dasar**, kelas VII Informatika (Fase D), SMP Negeri 3 Surakarta.
 Proyek tugas UTS Teknologi Pembelajaran, Adinda Putri Utami (K3524002), Universitas Sebelas Maret.
 
-Halaman: **Beranda, Materi, Kamus, Misi Bolu (10 level terkunci berurutan, soal pop-up), dan Skor.** Tampilan responsif untuk laptop dan ponsel, dengan musik latar yang dapat dinyalakan atau dimatikan.
+Halaman: **Beranda, Materi, Kamus, Misi Bolu (10 level terkunci berurutan, soal pop-up), dan Skor.** Tampilan responsif untuk laptop dan ponsel.
+
+Fitur tambahan:
+- **Pop-up nama pemain** saat website dibuka (nama terakhir terisi otomatis; tombol *Ganti nama* ada di Beranda).
+- **Riwayat permainan dalam format CSV** di halaman Skor: tombol *Unduh CSV*, *Salin CSV*, dan *Hapus riwayat*.
+- **Bantuan Penggunaan**: tombol ikon "i" di pojok kanan atas semua halaman.
+- **Musik latar On/Off** dengan suasana yang menyesuaikan halaman.
+- **Tampilan ponsel**: tombol Bantuan dan Musik dipindah ke menu tiga garis (hamburger) agar header tidak sesak.
 
 ## Teknologi yang dipakai
 
@@ -25,6 +32,7 @@ si-robo-bolu/
 │   └── style.css     <- warna, tata letak, responsif
 ├── js/
 │   ├── script.js     <- navigasi, materi, kamus, misi, kuis, skor
+│   ├── pemain.js     <- nama pemain, riwayat CSV, jendela bantuan
 │   └── musik.js      <- musik latar dan efek suara (Web Audio API)
 ├── assets/
 │   └── img/          <- maskot dan ikon (PNG)
@@ -78,9 +86,22 @@ Setiap kali kode diubah dan diunggah ulang, website ikut diperbarui otomatis.
 - **Warna:** variabel di bagian atas `css/style.css` (`--yel`, `--n0`, dan seterusnya).
 - **Musik:** `js/musik.js`. Suasana `tenang` untuk Beranda, Materi, Kamus, dan Skor; suasana `semangat` untuk Misi Bolu.
 
+## Riwayat permainan (CSV)
+
+GitHub Pages hanya menyajikan berkas statis, sehingga website tidak dapat menulis berkas di server. Karena itu riwayat disimpan di penyimpanan peramban (*localStorage*) pada perangkat yang dipakai siswa, lalu dapat diunduh sebagai `riwayat_si_robo_bolu.csv`.
+
+Kolom CSV: `waktu, nama, poin_level_1 ... poin_level_10, skor_total, level_selesai, status`.
+
+- Setiap soal yang dijawab benar memperbarui catatan permainan yang sedang berjalan, jadi permainan yang belum selesai juga tercatat (status *Belum selesai*).
+- Riwayat milik satu peramban pada satu perangkat. Untuk mengumpulkan data satu kelas, minta tiap siswa menekan **Unduh CSV** (atau **Salin CSV**) lalu kirim berkasnya ke guru, atau pakai satu komputer bersama.
+- Membuka di Excel: **Data > From Text/CSV**, pilih pemisah *comma* (koma). Di Google Sheets: **File > Import**.
+- Nama yang diawali tanda `= + - @` diberi tanda petik di depannya agar tidak dibaca sebagai rumus Excel.
+- Menghapus data situs di peramban ikut menghapus riwayat, jadi unduh CSV secara berkala.
+- Untuk database online yang mengumpulkan semua siswa otomatis, dibutuhkan layanan tambahan (misalnya Google Sheets atau Firebase). Itu di luar cakupan versi statis ini.
+
 ## Catatan musik
 
-Musik dibuat langsung oleh kode (tidak ada berkas audio), sehingga bebas hak cipta dan ringan. Musik **mati secara bawaan** karena peramban melarang suara otomatis dan agar tidak mengganggu kelas. Tekan tombol **Musik** di pojok kanan atas untuk menyalakannya. Pilihan on atau off diingat di peramban. Efek suara (langkah, benar, salah, berhasil) ikut mati saat musik dimatikan.
+Musik dibuat langsung oleh kode (tidak ada berkas audio), sehingga bebas hak cipta dan ringan. Musik **mati secara bawaan** karena peramban melarang suara otomatis dan agar tidak mengganggu kelas. Tekan tombol **Musik** untuk menyalakannya (di laptop di pojok kanan atas, di ponsel di dalam menu tiga garis). Pilihan on atau off diingat di peramban. Efek suara (langkah, benar, salah, berhasil) ikut mati saat musik dimatikan.
 
 ## Aset
 
